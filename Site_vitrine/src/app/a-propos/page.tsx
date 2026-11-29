@@ -7,9 +7,10 @@ import { Em } from "@/components/ui/Typography";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Le Salon | Edelys Coiffure",
+  title: "Le Salon",
   description:
     "Découvrez la philosophie d'Edelys Coiffure : un salon familial et haut de gamme au cœur de La Ferté-Alais, où chaque prestation commence par l'écoute.",
+  alternates: { canonical: "/a-propos" },
 };
 
 const values = [

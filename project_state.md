@@ -1,5 +1,5 @@
 # PROJECT STATE: Edelys Coiffure - Digital Transformation
-> **Dernière mise à jour :** 2026-07-02 | **Version :** V0.3 | **Statut Global :** Refonte graphique « Atelier Éditorial » mergée sur `main`
+> **Dernière mise à jour :** 2026-07-02 | **Version :** V0.4 (en cours) | **Statut Global :** Finalisation pré-prod sur `feature/finalisation-prod` — preview Vercel en revue, merge sur `main` après validation client (« ok prod »)
 
 ---
 
@@ -64,6 +64,7 @@
 * **01/07/2026 (soir) :** Génération des 4 portraits d'équipe depuis la photo source (`scripts/crop-team.js` → `public/images/team/`). Corrections ESLint (0 erreur, 0 warning). Mise à jour des fichiers de contexte. Release **V0.2.1**.
 * **02/07/2026 :** Refonte graphique complète « Atelier Éditorial » (branche `feature/refonte-studio`) — hero typographique avec révélations masquées, chapitres numérotés (01–05), index éditorial des prestations, chapitre Kérastase en clair-obscur, galerie N&B→couleur, marquee, menu plein écran, curseur Halo Doré, footer wordmark monumental. Carte des prestations façon menu de maison. Correction des portraits d'équipe (les crops V0.2.1 cadraient le plafond — recadrage centré sur les visages). Photos réelles intégrées avec noms sémantiques. Vérification visuelle Chrome headless (light + dark), build & lint OK.
 * **02/07/2026 :** Merge de `feature/refonte-studio` dans `main` (PR #3). Suppression définitive des fichiers `recovery-codes.txt` exposés publiquement (`Direction_Artistique/Ressources/` et `Site_vitrine/public/images/`) — **ces codes doivent être considérés comme compromis et régénérés côté fournisseur**, ils restent visibles dans l'historique git. Retouche manuelle des 4 portraits d'équipe (`public/images/team/*.jpg`). Release **V0.3**.
+* **02/07/2026 (finalisation pré-prod) :** Branche `feature/finalisation-prod`. **Pages légales** : `/mentions-legales` + `/confidentialite` (style éditorial, composant `LegalSection`) — infos légales en placeholders `[à compléter]` (forme juridique, SIRET, TVA, e-mail) et URL prod `site.url` à confirmer par le client. **SEO** : `metadataBase`, title template `%s | Edelys Coiffure`, OpenGraph/Twitter, canonical par page, `sitemap.ts`, `robots.ts`, `opengraph-image.png` 1200×630 + `icon.svg` + `favicon.ico` générés via `scripts/gen-brand-assets.js` (polices charte OFL dans `scripts/fonts/` + `fonts.conf`), page 404 éditoriale. Lint 0 erreur, build OK (14 routes statiques). Workflow validé : dev local → push branche → preview Vercel → validation → merge `main` = prod.
 
 ---
 
@@ -78,8 +79,10 @@
 - [x] ESLint : 0 erreur, 0 warning
 - [x] Refonte graphique complète « Atelier Éditorial » (charte + portail de marque)
 - [x] Ajouter les images réelles du salon (photos d'ambiance)
+- [ ] Renseigner les vraies infos légales dans `Site_vitrine/src/lib/site.ts` (`legal.*`) et confirmer `site.url` (domaine prod) avant le merge
 - [ ] Régénérer/révoquer les codes de récupération exposés dans l'historique git (`recovery-codes.txt`)
-- [ ] Créer les pages Mentions légales et Politique de confidentialité
+- [x] Créer les pages Mentions légales et Politique de confidentialité *(en preview sur `feature/finalisation-prod`)*
+- [x] SEO de base : metadata/OG, sitemap, robots, favicon, page 404 *(en preview sur `feature/finalisation-prod`)*
 - [ ] Audit et Stratégie Réseaux Sociaux (Étape 4)
-- [ ] Optimisations SEO et performances
+- [ ] Optimisations SEO et performances (audit Lighthouse post-lancement)
 - [ ] Intégration Supabase (V1)

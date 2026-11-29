@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { site } from "@/lib/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CursorHalo } from "@/components/ui/CursorHalo";
@@ -20,9 +21,31 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Edelys Coiffure — L'architecture du cheveu | La Ferté-Alais",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Edelys Coiffure — L'architecture du cheveu | La Ferté-Alais",
+    template: "%s | Edelys Coiffure",
+  },
   description:
     "Salon de coiffure haut de gamme et Carecoach officiel Kérastase à La Ferté-Alais. Coupe, couleur, balayage et rituels de soin sur-mesure, pour toute la famille.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: site.name,
+    url: "/",
+    title: "Edelys Coiffure — L'architecture du cheveu",
+    description:
+      "Salon de coiffure haut de gamme et Carecoach officiel Kérastase à La Ferté-Alais. Coupe, couleur, balayage et rituels de soin sur-mesure.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Edelys Coiffure — L'architecture du cheveu",
+    description:
+      "Salon de coiffure haut de gamme et Carecoach officiel Kérastase à La Ferté-Alais.",
+    images: ["/opengraph-image.png"],
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({

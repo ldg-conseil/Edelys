@@ -7,9 +7,10 @@ import { Em } from "@/components/ui/Typography";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "L'Équipe | Edelys Coiffure",
+  title: "L'Équipe",
   description:
     "Rencontrez le quatuor d'expertes Edelys Coiffure : Alisson, Coralie, Cynthia et Shanice — passionnées, complices et formées aux dernières techniques.",
+  alternates: { canonical: "/equipe" },
 };
 
 const team = [

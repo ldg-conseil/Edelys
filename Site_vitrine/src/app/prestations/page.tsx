@@ -6,9 +6,10 @@ import { Em } from "@/components/ui/Typography";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Prestations & Tarifs | Edelys Coiffure",
+  title: "Prestations & Tarifs",
   description:
     "La carte complète des prestations Edelys Coiffure : femmes, hommes, enfants et bar à soins Kérastase. Tarifs indicatifs, devis précis au salon.",
+  alternates: { canonical: "/prestations" },
 };
 
 /* ============================================================
