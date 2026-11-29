@@ -6,9 +6,10 @@ import { Em } from "@/components/ui/Typography";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact & Infos Pratiques | Edelys Coiffure",
+  title: "Contact & Infos Pratiques",
   description:
     "Coordonnées, horaires d'ouverture et réservation en ligne. Edelys Coiffure, 2 Rue Eugène Millet, 91590 La Ferté-Alais — 01 69 90 39 59.",
+  alternates: { canonical: "/contact" },
 };
 
 const testimonials = [
