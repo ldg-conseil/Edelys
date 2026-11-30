@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { LegalSection } from "@/components/sections/LegalSection";
 import { Em } from "@/components/ui/Typography";
-import { site, legal } from "@/lib/site";
+import { site, legal, isFilled } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -37,21 +37,34 @@ const MentionsLegalesPage = () => {
           <p>
             <strong className="font-medium text-charcoal dark:text-creme">
               {legal.company}
-            </strong>{" "}
-            — {legal.legalForm}
+            </strong>
+            {isFilled(legal.legalForm) && <> — {legal.legalForm}</>}
             <br />
             {site.address.street}, {site.address.zip} {site.address.city}
-            <br />
-            SIRET : {legal.siret}
-            <br />N° TVA intracommunautaire : {legal.tva}
+            {isFilled(legal.siret) && (
+              <>
+                <br />
+                SIRET : {legal.siret}
+              </>
+            )}
+            {isFilled(legal.tva) && (
+              <>
+                <br />
+                N° TVA intracommunautaire : {legal.tva}
+              </>
+            )}
           </p>
           <p>
             Téléphone :{" "}
             <a href={site.phoneHref} className="link-underline">
               {site.phone}
             </a>
-            <br />
-            E-mail : {legal.email}
+            {isFilled(legal.email) && (
+              <>
+                <br />
+                E-mail : {legal.email}
+              </>
+            )}
           </p>
           <p>Directeur de la publication : {legal.publicationDirector}.</p>
         </LegalSection>

@@ -45,13 +45,25 @@ const ContactPage = () => {
       />
 
       <section className="max-w-[1400px] mx-auto px-6 md:px-10 pb-24 md:pb-36">
+        {/* ── Accès direct au téléphone ── */}
+        <div className="flex flex-wrap items-center gap-4 -mt-2 md:-mt-4 mb-10">
+          <a
+            href={site.phoneHref}
+            className="btn-fill inline-flex items-center gap-3 rounded-full border border-charcoal/20 dark:border-grege/25 text-eyebrow text-[9px] text-charcoal dark:text-grege px-6 py-3.5"
+          >
+            <span>Appeler le {site.phone}</span>
+          </a>
+          <p className="text-eyebrow text-[9px] text-charcoal/60 dark:text-grege/60">
+            Ouvert du lundi après-midi au samedi
+          </p>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 mt-8">
           {/* ── Informations éditoriales ── */}
           <div className="lg:col-span-6">
             <Reveal>
               <dl>
                 <div className="grid grid-cols-[110px_1fr] md:grid-cols-[160px_1fr] gap-6 border-t border-charcoal/10 dark:border-grege/10 py-7">
-                  <dt className="text-eyebrow text-[9px] text-charcoal/45 dark:text-grege/45 pt-1.5">
+                  <dt className="text-eyebrow text-[9px] text-charcoal/60 dark:text-grege/60 pt-1.5">
                     Adresse
                   </dt>
                   <dd>
@@ -60,24 +72,24 @@ const ContactPage = () => {
                       <br />
                       {site.address.zip} {site.address.city}
                     </address>
-                    <p className="font-sans font-light text-xs text-charcoal/45 dark:text-grege/45 mt-3">
+                    <p className="font-sans font-light text-xs text-charcoal/60 dark:text-grege/60 mt-3">
                       À deux pas de la gare RER D et du château de Villiers.
                     </p>
                   </dd>
                 </div>
 
                 <div className="grid grid-cols-[110px_1fr] md:grid-cols-[160px_1fr] gap-6 border-t border-charcoal/10 dark:border-grege/10 py-7">
-                  <dt className="text-eyebrow text-[9px] text-charcoal/45 dark:text-grege/45 pt-1.5">
+                  <dt className="text-eyebrow text-[9px] text-charcoal/60 dark:text-grege/60 pt-1.5">
                     Téléphone
                   </dt>
                   <dd>
                     <a
                       href={site.phoneHref}
-                      className="font-serif font-light text-2xl md:text-3xl text-charcoal dark:text-creme hover:text-peche dark:hover:text-laiton transition-colors duration-300"
+                      className="font-serif font-light text-2xl md:text-3xl text-charcoal dark:text-creme hover:text-cuivre dark:hover:text-laiton transition-colors duration-300"
                     >
                       {site.phone}
                     </a>
-                    <p className="font-sans font-light text-xs text-charcoal/45 dark:text-grege/45 mt-3">
+                    <p className="font-sans font-light text-xs text-charcoal/60 dark:text-grege/60 mt-3">
                       Indispensable pour réserver les ciseaux chauffants ou la
                       cryothérapie.
                     </p>
@@ -85,7 +97,7 @@ const ContactPage = () => {
                 </div>
 
                 <div className="grid grid-cols-[110px_1fr] md:grid-cols-[160px_1fr] gap-6 border-t border-b border-charcoal/10 dark:border-grege/10 py-7">
-                  <dt className="text-eyebrow text-[9px] text-charcoal/45 dark:text-grege/45 pt-1.5">
+                  <dt className="text-eyebrow text-[9px] text-charcoal/60 dark:text-grege/60 pt-1.5">
                     Horaires
                   </dt>
                   <dd className="flex flex-col gap-3">
@@ -94,7 +106,7 @@ const ContactPage = () => {
                         <span className="font-sans text-sm text-charcoal/80 dark:text-creme/80">
                           {h.days}
                         </span>
-                        <span className="font-sans font-light text-xs text-charcoal/45 dark:text-grege/45 mt-0.5">
+                        <span className="font-sans font-light text-xs text-charcoal/60 dark:text-grege/60 mt-0.5">
                           {h.slots}
                         </span>
                       </div>
@@ -109,7 +121,7 @@ const ContactPage = () => {
           <div className="lg:col-span-5 lg:col-start-8">
             <Reveal delay={0.15}>
               <div className="bg-[var(--paper)] transition-colors duration-500 rounded-sm border border-charcoal/[0.06] dark:border-cinema-border p-10 md:p-12">
-                <p className="text-eyebrow text-[9px] text-peche dark:text-laiton">
+                <p className="text-eyebrow text-[9px] text-cuivre dark:text-laiton">
                   Réservation en ligne
                 </p>
                 <p className="font-serif font-light text-3xl md:text-4xl text-charcoal dark:text-creme leading-tight mt-6">
@@ -144,9 +156,9 @@ const ContactPage = () => {
         {/* ── Témoignages ── */}
         <div className="mt-24 md:mt-32">
           <Reveal>
-            <p className="text-eyebrow text-[9px] text-charcoal/45 dark:text-grege/45 mb-12">
-              Ils nous font confiance — {site.rating.score}/5 sur{" "}
-              {site.rating.count} avis
+            <p className="text-eyebrow text-[9px] text-charcoal/60 dark:text-grege/60 mb-12">
+              Ils nous font confiance — {site.rating.score}/5 —{" "}
+              {site.rating.count} avis Google
             </p>
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
@@ -161,7 +173,7 @@ const ContactPage = () => {
                   <blockquote className="font-serif font-light italic text-xl md:text-2xl leading-[1.4] text-charcoal/85 dark:text-grege/85">
                     « {t.quote} »
                   </blockquote>
-                  <figcaption className="text-eyebrow text-[8px] text-charcoal/40 dark:text-grege/40 mt-5">
+                  <figcaption className="text-eyebrow text-[9px] text-charcoal/60 dark:text-grege/60 mt-5">
                     {t.author}
                   </figcaption>
                 </figure>

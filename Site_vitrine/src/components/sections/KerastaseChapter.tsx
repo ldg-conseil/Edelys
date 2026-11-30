@@ -117,7 +117,7 @@ export const KerastaseChapter = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent" />
                 </div>
               </div>
-              <p className="font-sans text-[10px] tracking-[0.15em] uppercase text-creme/35 mt-4">
+              <p className="font-sans text-[10px] tracking-[0.15em] uppercase text-creme/60 mt-4">
                 Fig. 03 — Backstage, gamme Nutritive
               </p>
             </Reveal>

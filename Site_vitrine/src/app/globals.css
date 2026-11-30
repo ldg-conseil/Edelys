@@ -13,6 +13,7 @@
   /* ── Palette Principale (commune aux deux thèmes) ── */
   --color-peche:       #E8A382;   /* Pêche Cuivrée / Rose Gold */
   --color-peche-light: #F4CCBB;
+  --color-cuivre:      #9C5B36;   /* Cuivre profond · accent textuel clair (WCAG AA sur crème · à valider client) */
   --color-charcoal:    #1A1A1A;   /* Noir éditorial */
   --color-creme:       #FAFAF7;   /* Fond clair */
   --color-grege:       #EAE5DF;   /* Neutre chaud */
@@ -47,7 +48,7 @@
     --border:     rgba(26, 26, 26, 0.10);
     --card:       rgba(255, 255, 255, 0.72);
     --paper:      #F4EFE9;   /* panneau grège, papier de chapitre */
-    --stroke-text: rgba(26, 26, 26, 0.14);
+    --stroke-text: rgba(26, 26, 26, 0.22);
     --shadow-md:  0 4px 16px rgba(26, 26, 26, 0.06);
     --shadow-lg:  0 12px 40px rgba(26, 26, 26, 0.08);
   }
@@ -72,6 +73,19 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* ── Focus clavier visible partout (WCAG 2.4.7) ── */
+  :where(a, button, input, textarea, select, summary):focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   body {
@@ -258,6 +272,10 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;
+  }
+
+  .btn-fill:hover {
+    transform: none;
   }
 }
 

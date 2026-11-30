@@ -25,7 +25,7 @@ export const TestimonialBand = () => {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <p className="text-eyebrow text-[9px] text-charcoal/45 dark:text-grege/45 mt-10">
+          <p className="text-eyebrow text-[9px] text-charcoal/60 dark:text-grege/60 mt-10">
             Avis Google — {site.rating.score}/5 sur {site.rating.count} avis
           </p>
         </Reveal>
