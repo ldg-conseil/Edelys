@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Star } from "lucide-react";
 import { MaskReveal } from "@/components/ui/Reveal";
 import { Em } from "@/components/ui/Typography";
 import { site } from "@/lib/site";
@@ -14,6 +14,15 @@ const EASE = [0.215, 0.61, 0.355, 1] as const;
 export const HeroEditorial = () => {
   const prefersReduced = useReducedMotion();
   const [isMobile, setIsMobile] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  /* L'indicateur de scroll s'efface dès le premier défilement */
+  useEffect(() => {
+    const onScroll = () => setHasScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
@@ -28,7 +37,7 @@ export const HeroEditorial = () => {
     prefersReduced ? 0 : isMobile ? Math.round(base * 0.35 * 10) / 10 : base;
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-28 pb-24 md:pt-32">
+    <section className="relative min-h-screen lg:min-h-[calc(100vh-5rem)] flex flex-col justify-center overflow-hidden pt-28 pb-24 md:pt-32">
       {/* ── Rideau d'entrée · Voile de Crème ── */}
       {!prefersReduced && (
         <motion.div
@@ -163,15 +172,26 @@ export const HeroEditorial = () => {
             <Star className="w-3 h-3 fill-laiton text-laiton" />
             {site.rating.score}/5 — {site.rating.count} avis
           </p>
-          <div className="flex items-center gap-3">
+          <div
+            aria-hidden
+            className={`flex items-center gap-3 transition-opacity duration-700 ${
+              hasScrolled ? "opacity-0" : "opacity-100"
+            }`}
+          >
             <span className="font-sans text-[10px] tracking-[0.25em] uppercase text-charcoal/60 dark:text-grege/60">
-              Défiler
+              Découvrir
             </span>
-            <motion.span
-              animate={{ scaleY: [0.3, 1, 0.3] }}
-              transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-              className="block w-px h-8 origin-top bg-peche dark:bg-laiton"
-            />
+            {prefersReduced ? (
+              <ChevronDown className="w-3 h-3 text-cuivre dark:text-laiton" />
+            ) : (
+              <motion.span
+                animate={{ y: [0, 4, 0] }}
+                transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+                className="block"
+              >
+                <ChevronDown className="w-3 h-3 text-cuivre dark:text-laiton" />
+              </motion.span>
+            )}
           </div>
         </div>
       </motion.div>
