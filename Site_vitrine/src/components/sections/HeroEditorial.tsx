@@ -182,7 +182,7 @@ export const HeroEditorial = () => {
           >
             <div
               aria-hidden
-              className={`flex items-center gap-3.5 transition-opacity duration-700 ${
+              className={`flex flex-col items-center gap-1 transition-opacity duration-700 ${
                 hasScrolled ? "opacity-0" : "opacity-100"
               }`}
             >
@@ -190,15 +190,27 @@ export const HeroEditorial = () => {
                 Découvrir
               </span>
               {prefersReduced ? (
-                <ChevronDown className="w-6 h-6 text-cuivre dark:text-laiton" strokeWidth={1.75} />
+                <span className="flex flex-col items-center">
+                  <ChevronDown className="w-5 h-5 text-cuivre dark:text-laiton" strokeWidth={1.75} />
+                  <ChevronDown className="w-5 h-5 -mt-2 text-cuivre dark:text-laiton" strokeWidth={1.75} />
+                </span>
               ) : (
-                <motion.span
-                  animate={{ y: [0, 7, 0] }}
-                  transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
-                  className="block"
-                >
-                  <ChevronDown className="w-6 h-6 text-cuivre dark:text-laiton" strokeWidth={1.75} />
-                </motion.span>
+                <span className="flex flex-col items-center">
+                  <motion.span
+                    animate={{ y: [0, 6, 0] }}
+                    transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
+                    className="block"
+                  >
+                    <ChevronDown className="w-5 h-5 text-cuivre dark:text-laiton" strokeWidth={1.75} />
+                  </motion.span>
+                  <motion.span
+                    animate={{ y: [6, 0, 6] }}
+                    transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
+                    className="block -mt-2"
+                  >
+                    <ChevronDown className="w-5 h-5 text-cuivre dark:text-laiton" strokeWidth={1.75} />
+                  </motion.span>
+                </span>
               )}
             </div>
           </motion.div>
