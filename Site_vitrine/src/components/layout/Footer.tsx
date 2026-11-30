@@ -47,7 +47,7 @@ export const Footer = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12 py-14 md:py-20">
           <div className="col-span-2 md:col-span-1">
             <p className="font-serif text-2xl font-light leading-none">Edelys</p>
-            <p className="text-eyebrow text-[8px] text-peche mt-2">Coiffure</p>
+            <p className="text-eyebrow text-[9px] text-peche mt-2">Coiffure</p>
             <p className="font-sans text-xs font-light text-creme/50 leading-[1.9] mt-6 max-w-[240px]">
               Salon mixte & familial, ambassadeur Kérastase.
               L&apos;architecture du cheveu au cœur de {site.city}.
@@ -55,7 +55,7 @@ export const Footer = () => {
           </div>
 
           <div>
-            <p className="text-eyebrow text-[9px] text-creme/40 mb-6">Navigation</p>
+            <p className="text-eyebrow text-[9px] text-creme/60 mb-6">Navigation</p>
             <ul className="flex flex-col gap-3">
               {navigation.map((link) => (
                 <li key={link.href}>
@@ -71,20 +71,20 @@ export const Footer = () => {
           </div>
 
           <div>
-            <p className="text-eyebrow text-[9px] text-creme/40 mb-6">Horaires</p>
+            <p className="text-eyebrow text-[9px] text-creme/60 mb-6">Horaires</p>
             <ul className="flex flex-col gap-3">
               {site.hours.map((h) => (
                 <li key={h.days} className="font-sans text-[13px] font-light">
                   <span className="text-creme/70">{h.days}</span>
                   <br />
-                  <span className="text-creme/40 text-xs">{h.slots}</span>
+                  <span className="text-creme/60 text-xs">{h.slots}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <p className="text-eyebrow text-[9px] text-creme/40 mb-6">Contact</p>
+            <p className="text-eyebrow text-[9px] text-creme/60 mb-6">Contact</p>
             <address className="not-italic font-sans text-[13px] font-light text-creme/70 leading-[1.9]">
               {site.address.street}
               <br />
@@ -100,9 +100,9 @@ export const Footer = () => {
               href={site.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline inline-block text-eyebrow text-[9px] text-creme/60 mt-5"
+              className="link-underline inline-block font-sans text-xs font-light text-creme/60 mt-5"
             >
-              {site.instagram.handle}
+              Instagram — {site.instagram.handle}
             </a>
           </div>
         </div>
@@ -116,19 +116,19 @@ export const Footer = () => {
 
         {/* ── Barre inférieure ── */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t border-creme/10">
-          <p className="font-sans text-[11px] font-light text-creme/35">
+          <p className="font-sans text-[11px] font-light text-creme/60">
             © {new Date().getFullYear()} {site.name} — Tous droits réservés
           </p>
           <div className="flex items-center gap-8">
             <Link
               href="/mentions-legales"
-              className="font-sans text-[11px] font-light text-creme/35 hover:text-creme/70 transition-colors"
+              className="font-sans text-[11px] font-light text-creme/60 hover:text-creme/70 transition-colors"
             >
               Mentions légales
             </Link>
             <Link
               href="/confidentialite"
-              className="font-sans text-[11px] font-light text-creme/35 hover:text-creme/70 transition-colors"
+              className="font-sans text-[11px] font-light text-creme/60 hover:text-creme/70 transition-colors"
             >
               Confidentialité
             </Link>

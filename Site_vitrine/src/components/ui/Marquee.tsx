@@ -20,7 +20,7 @@ export const Marquee: React.FC<MarqueeProps> = ({ items, className = "" }) => {
           <span className="font-serif font-light italic text-3xl md:text-5xl text-charcoal/80 dark:text-grege/80 whitespace-nowrap px-8 md:px-12">
             {item}
           </span>
-          <span className="text-peche dark:text-laiton text-lg md:text-xl select-none">
+          <span className="text-cuivre dark:text-laiton text-lg md:text-xl select-none">
             ✳
           </span>
         </span>

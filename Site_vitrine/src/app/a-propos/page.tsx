@@ -7,9 +7,10 @@ import { Em } from "@/components/ui/Typography";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Le Salon | Edelys Coiffure",
+  title: "Le Salon",
   description:
     "Découvrez la philosophie d'Edelys Coiffure : un salon familial et haut de gamme au cœur de La Ferté-Alais, où chaque prestation commence par l'écoute.",
+  alternates: { canonical: "/a-propos" },
 };
 
 const values = [
@@ -62,7 +63,7 @@ const AboutPage = () => {
                 sizes="(max-width: 1400px) 100vw, 1400px"
               />
             </div>
-            <figcaption className="font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/40 dark:text-grege/40 mt-4">
+            <figcaption className="font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/60 dark:text-grege/60 mt-4">
               Fig. 01 — {site.address.street}, {site.address.zip} {site.city}
             </figcaption>
           </figure>
@@ -74,7 +75,7 @@ const AboutPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="text-eyebrow text-[9px] text-peche dark:text-laiton">
+              <p className="text-eyebrow text-[9px] text-cuivre dark:text-laiton">
                 La philosophie
               </p>
               <h2 className="text-display-md text-charcoal dark:text-creme mt-6">
@@ -118,7 +119,7 @@ const AboutPage = () => {
             {values.map((value, i) => (
               <Reveal key={value.title} delay={i * 0.12}>
                 <div className="border-t border-charcoal/15 dark:border-grege/15 pt-8">
-                  <span className="font-serif italic text-base text-peche dark:text-laiton">
+                  <span className="font-serif italic text-base text-cuivre dark:text-laiton">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="font-serif font-light text-3xl md:text-4xl text-charcoal dark:text-creme mt-4">
@@ -139,7 +140,7 @@ const AboutPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="text-eyebrow text-[9px] text-peche dark:text-laiton">
+              <p className="text-eyebrow text-[9px] text-cuivre dark:text-laiton">
                 L&apos;esprit de famille
               </p>
               <h2 className="text-display-md text-charcoal dark:text-creme mt-6">

@@ -6,6 +6,8 @@ export const site = {
   name: "Edelys Coiffure",
   tagline: "L'architecture du cheveu",
   city: "La Ferté-Alais",
+  /** URL publique du site (prod) — à confirmer avant mise en production (domaine custom ?) */
+  url: "https://edelys.vercel.app",
   address: {
     street: "2 Rue Eugène Millet",
     zip: "91590",
@@ -33,3 +35,24 @@ export const navigation = [
   { label: "L'Équipe", href: "/equipe" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+/* Vrai si la valeur légale est renseignée, faux si c'est encore un placeholder « [à compléter] » */
+export const isFilled = (value: string): boolean => !value.includes("[");
+
+/* ============================================================
+   INFORMATIONS LÉGALES — à compléter par le client avant la mise en prod
+   ============================================================ */
+
+export const legal = {
+  company: "Edelys Coiffure",
+  legalForm: "[forme juridique à compléter — ex. Entreprise individuelle, SARL…]",
+  siret: "[SIRET à compléter]",
+  tva: "[n° TVA intracommunautaire à compléter]",
+  email: "[e-mail de contact à compléter]",
+  publicationDirector: "Alisson, responsable du salon",
+  host: {
+    name: "Vercel Inc.",
+    address: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
+    url: "https://vercel.com",
+  },
+} as const;

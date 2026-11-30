@@ -7,9 +7,10 @@ import { Em } from "@/components/ui/Typography";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "L'Équipe | Edelys Coiffure",
+  title: "L'Équipe",
   description:
     "Rencontrez le quatuor d'expertes Edelys Coiffure : Alisson, Coralie, Cynthia et Shanice — passionnées, complices et formées aux dernières techniques.",
+  alternates: { canonical: "/equipe" },
 };
 
 const team = [
@@ -81,7 +82,7 @@ const TeamPage = () => {
                 sizes="(max-width: 1400px) 100vw, 1400px"
               />
             </div>
-            <figcaption className="font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/40 dark:text-grege/40 mt-4">
+            <figcaption className="font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/60 dark:text-grege/60 mt-4">
               Fig. 01 — L&apos;équipe au complet, dans le salon
             </figcaption>
           </figure>
@@ -104,14 +105,14 @@ const TeamPage = () => {
                   />
                 </div>
                 <div className="flex items-baseline gap-3 mt-6">
-                  <span className="font-sans text-[10px] tracking-[0.2em] text-charcoal/35 dark:text-grege/35">
+                  <span className="font-sans text-[10px] tracking-[0.2em] text-charcoal/60 dark:text-grege/60">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h2 className="font-serif font-light text-3xl text-charcoal dark:text-creme">
                     {person.name}
                   </h2>
                 </div>
-                <p className="text-eyebrow text-[8px] md:text-[9px] text-peche dark:text-laiton mt-2 ml-7">
+                <p className="text-eyebrow text-[9px] md:text-[10px] text-cuivre dark:text-laiton mt-2 ml-7">
                   {person.role}
                 </p>
                 <p className="font-sans font-light text-[13px] leading-[1.9] text-charcoal/60 dark:text-grege/60 mt-4 ml-7">

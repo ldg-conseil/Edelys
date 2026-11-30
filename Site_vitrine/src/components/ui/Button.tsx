@@ -32,7 +32,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseClasses =
-      "btn-fill group/btn inline-flex items-center justify-center gap-3 rounded-full font-sans font-semibold uppercase tracking-[0.18em] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peche dark:focus-visible:ring-laiton focus-visible:ring-offset-2 focus-visible:ring-offset-creme dark:focus-visible:ring-offset-cinema-bg disabled:opacity-50 disabled:pointer-events-none";
+      "btn-fill group/btn inline-flex items-center justify-center gap-3 rounded-full font-sans font-semibold uppercase tracking-[0.18em] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal dark:focus-visible:ring-creme focus-visible:ring-offset-2 focus-visible:ring-offset-creme dark:focus-visible:ring-offset-cinema-bg disabled:opacity-50 disabled:pointer-events-none";
 
     const sizeClasses: Record<ButtonSize, string> = {
       sm: "text-[9px] px-6 py-3",

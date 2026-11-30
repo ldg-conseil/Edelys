@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -20,7 +20,7 @@ const Wordmark = ({ onNavigate }: { onNavigate?: () => void }) => (
     <span className="font-serif text-2xl md:text-[26px] font-light tracking-wide text-charcoal dark:text-creme transition-colors duration-500">
       Edelys
     </span>
-    <span className="text-eyebrow text-[8px] mt-1 text-peche dark:text-laiton">
+    <span className="text-eyebrow text-[9px] mt-1 text-cuivre dark:text-laiton">
       Coiffure
     </span>
   </Link>
@@ -31,6 +31,8 @@ export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const isHomePage = pathname === "/";
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 40);
@@ -44,6 +46,27 @@ export const Header = () => {
     document.documentElement.style.overflow = isMenuOpen ? "hidden" : "";
     return () => {
       document.documentElement.style.overflow = "";
+    };
+  }, [isMenuOpen]);
+
+  /* Accessibilité clavier du menu : Échap ferme, focus sur le 1er lien à
+     l'ouverture, retour du focus sur le burger à la fermeture */
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+        burgerRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    const focusTimer = window.setTimeout(
+      () => firstMenuLinkRef.current?.focus(),
+      350
+    );
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.clearTimeout(focusTimer);
     };
   }, [isMenuOpen]);
 
@@ -68,7 +91,7 @@ export const Header = () => {
               href={link.href}
               className={`link-underline text-eyebrow text-[9px] transition-colors duration-300 ${
                 pathname === link.href
-                  ? "text-peche dark:text-laiton"
+                  ? "text-cuivre dark:text-laiton"
                   : "text-charcoal/70 hover:text-charcoal dark:text-grege/70 dark:hover:text-creme"
               }`}
             >
@@ -92,10 +115,12 @@ export const Header = () => {
 
           {/* ── Déclencheur menu (mobile + tablette) ── */}
           <button
+            ref={burgerRef}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={isMenuOpen}
-            className="lg:hidden relative z-[70] flex flex-col items-end justify-center gap-[7px] w-10 h-10"
+            aria-controls="mobile-menu"
+            className="lg:hidden relative z-[70] flex flex-col items-end justify-center gap-[7px] w-11 h-11"
           >
             <span
               className={`block h-px bg-charcoal dark:bg-creme transition-all duration-500 ${
@@ -119,10 +144,14 @@ export const Header = () => {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.7, ease: [0.7, 0, 0.3, 1] }}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu de navigation"
             className="fixed inset-0 z-[60] bg-creme dark:bg-cinema-bg bg-grain lg:hidden flex flex-col"
           >
             <div className="flex-1 flex flex-col justify-center px-8 pt-24">
-              <p className="text-eyebrow text-[9px] text-peche dark:text-laiton mb-8">
+              <p className="text-eyebrow text-[9px] text-cuivre dark:text-laiton mb-8">
                 Menu — {site.city}
               </p>
               <nav className="flex flex-col gap-2">
@@ -136,14 +165,15 @@ export const Header = () => {
                     >
                       <Link
                         href={link.href}
+                        ref={i === 0 ? firstMenuLinkRef : undefined}
                         onClick={() => setIsMenuOpen(false)}
                         className={`flex items-baseline gap-4 font-serif font-light text-5xl leading-[1.15] transition-colors duration-300 ${
                           pathname === link.href
-                            ? "text-peche dark:text-laiton italic"
+                            ? "text-cuivre dark:text-laiton italic"
                             : "text-charcoal dark:text-creme"
                         }`}
                       >
-                        <span className="font-sans text-[10px] tracking-[0.3em] text-charcoal/35 dark:text-grege/35">
+                        <span className="font-sans text-[10px] tracking-[0.3em] text-charcoal/60 dark:text-grege/60">
                           0{i + 1}
                         </span>
                         {link.label}

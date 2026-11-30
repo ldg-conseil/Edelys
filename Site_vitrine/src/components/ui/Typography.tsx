@@ -22,7 +22,7 @@ export const Eyebrow: React.FC<EyebrowProps> = ({
     {...props}
   >
     {number && (
-      <span className="text-peche dark:text-laiton font-serif text-base font-normal tracking-normal leading-none">
+      <span className="text-cuivre dark:text-laiton font-serif text-base font-normal tracking-normal leading-none">
         {number}
       </span>
     )}
@@ -72,7 +72,7 @@ export const Em: React.FC<React.HTMLAttributes<HTMLElement>> = ({
   className = "",
   ...props
 }) => (
-  <em className={`italic font-normal text-peche dark:text-laiton ${className}`} {...props}>
+  <em className={`italic font-normal text-cuivre dark:text-laiton ${className}`} {...props}>
     {children}
   </em>
 );
@@ -94,9 +94,9 @@ export const Text: React.FC<TextProps> = ({
   const variantClasses: Record<TextVariant, string> = {
     body: "font-sans text-sm md:text-[15px] text-charcoal/70 dark:text-grege/70 leading-[1.9] font-light",
     lead: "font-serif text-xl md:text-2xl text-charcoal/85 dark:text-grege/85 leading-relaxed font-light",
-    caption: "font-sans text-xs text-charcoal/45 dark:text-grege/45 leading-relaxed",
+    caption: "font-sans text-xs text-charcoal/60 dark:text-grege/60 leading-relaxed",
     overline:
-      "text-eyebrow text-peche dark:text-laiton",
+      "text-eyebrow text-cuivre dark:text-laiton",
     label:
       "text-eyebrow text-charcoal/55 dark:text-grege/55",
   };
