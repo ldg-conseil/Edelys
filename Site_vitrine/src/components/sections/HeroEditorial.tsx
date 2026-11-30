@@ -4,18 +4,12 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Star } from "lucide-react";
 import { MaskReveal } from "@/components/ui/Reveal";
 import { Em } from "@/components/ui/Typography";
 import { site } from "@/lib/site";
 
 const EASE = [0.215, 0.61, 0.355, 1] as const;
-
-/* ── Mèche ondulante : deux phases de la même courbe (morphing) ── */
-const STRAND_A =
-  "M6 0 C 2 7, 10 14, 6 21 C 3 27, 9 31, 6 38";
-const STRAND_B =
-  "M6 0 C 10 7, 2 14, 6 21 C 9 27, 3 31, 6 38";
 
 export const HeroEditorial = () => {
   const prefersReduced = useReducedMotion();
@@ -196,35 +190,15 @@ export const HeroEditorial = () => {
                 Découvrir
               </span>
               {prefersReduced ? (
-                <svg
-                  aria-hidden
-                  viewBox="0 0 12 38"
-                  className="w-3 h-9 text-cuivre dark:text-laiton [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
-                >
-                  <path
-                    d={STRAND_A}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <ChevronDown className="w-4 h-4 text-cuivre dark:text-laiton" strokeWidth={1.5} />
               ) : (
-                <svg
-                  aria-hidden
-                  viewBox="0 0 12 38"
-                  className="w-3 h-9 text-cuivre dark:text-laiton [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+                <motion.span
+                  animate={{ y: [0, 5, 0] }}
+                  transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+                  className="block"
                 >
-                  <motion.path
-                    d={STRAND_A}
-                    animate={{ d: [STRAND_A, STRAND_B, STRAND_A] }}
-                    transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                  <ChevronDown className="w-4 h-4 text-cuivre dark:text-laiton" strokeWidth={1.5} />
+                </motion.span>
               )}
             </div>
           </motion.div>
