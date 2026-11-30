@@ -203,7 +203,6 @@ export const HeroEditorial = () => {
             </div>
           </motion.div>
         </div>
-        </div>
       </motion.div>
     </section>
   );
