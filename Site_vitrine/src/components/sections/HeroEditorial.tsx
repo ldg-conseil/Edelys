@@ -174,22 +174,22 @@ export const HeroEditorial = () => {
           </p>
           <div
             aria-hidden
-            className={`flex items-center gap-3 transition-opacity duration-700 ${
+            className={`flex items-center gap-3.5 transition-opacity duration-700 ${
               hasScrolled ? "opacity-0" : "opacity-100"
             }`}
           >
-            <span className="font-sans text-[10px] tracking-[0.25em] uppercase text-charcoal/60 dark:text-grege/60">
+            <span className="font-sans text-[11px] tracking-[0.3em] uppercase font-medium text-charcoal/80 dark:text-grege/80">
               Découvrir
             </span>
             {prefersReduced ? (
-              <ChevronDown className="w-3 h-3 text-cuivre dark:text-laiton" />
+              <ChevronDown className="w-4 h-4 text-cuivre dark:text-laiton" strokeWidth={1.5} />
             ) : (
               <motion.span
-                animate={{ y: [0, 4, 0] }}
-                transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+                animate={{ y: [0, 5, 0] }}
+                transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
                 className="block"
               >
-                <ChevronDown className="w-3 h-3 text-cuivre dark:text-laiton" />
+                <ChevronDown className="w-4 h-4 text-cuivre dark:text-laiton" strokeWidth={1.5} />
               </motion.span>
             )}
           </div>
