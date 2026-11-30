@@ -164,7 +164,7 @@ export const HeroEditorial = () => {
         transition={{ duration: 1, delay: delay(2.1) }}
         className="absolute bottom-0 left-0 right-0 z-10"
       >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-5 border-t border-charcoal/10 dark:border-grege/10 flex items-center justify-between gap-6">
+        <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 py-5 border-t border-charcoal/10 dark:border-grege/10 flex items-center justify-between gap-6">
           <p className="hidden md:block font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/60 dark:text-grege/60">
             {site.address.street}, {site.address.zip} {site.address.city}
           </p>
@@ -172,27 +172,37 @@ export const HeroEditorial = () => {
             <Star className="w-3 h-3 fill-laiton text-laiton" />
             {site.rating.score}/5 — {site.rating.count} avis
           </p>
-          <div
-            aria-hidden
-            className={`flex items-center gap-3.5 transition-opacity duration-700 ${
-              hasScrolled ? "opacity-0" : "opacity-100"
-            }`}
+
+          {/* ── Indicateur de scroll · dernier signe, centré, entrée dédiée ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, delay: delay(2.6), ease: EASE }}
+            className="hidden lg:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 items-center"
           >
-            <span className="font-sans text-[11px] tracking-[0.3em] uppercase font-medium text-charcoal/80 dark:text-grege/80">
-              Découvrir
-            </span>
-            {prefersReduced ? (
-              <ChevronDown className="w-4 h-4 text-cuivre dark:text-laiton" strokeWidth={1.5} />
-            ) : (
-              <motion.span
-                animate={{ y: [0, 5, 0] }}
-                transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-                className="block"
-              >
+            <div
+              aria-hidden
+              className={`flex items-center gap-3.5 transition-opacity duration-700 ${
+                hasScrolled ? "opacity-0" : "opacity-100"
+              }`}
+            >
+              <span className="font-sans text-[11px] tracking-[0.3em] uppercase font-medium text-charcoal/80 dark:text-grege/80">
+                Découvrir
+              </span>
+              {prefersReduced ? (
                 <ChevronDown className="w-4 h-4 text-cuivre dark:text-laiton" strokeWidth={1.5} />
-              </motion.span>
-            )}
-          </div>
+              ) : (
+                <motion.span
+                  animate={{ y: [0, 5, 0] }}
+                  transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+                  className="block"
+                >
+                  <ChevronDown className="w-4 h-4 text-cuivre dark:text-laiton" strokeWidth={1.5} />
+                </motion.span>
+              )}
+            </div>
+          </motion.div>
+        </div>
         </div>
       </motion.div>
     </section>
