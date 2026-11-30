@@ -85,10 +85,10 @@ export const TeamChapter = () => {
                     sizes="(max-width: 768px) 50vw, 25vw"
                   />
                 </div>
-                <p className="font-serif font-light text-2xl md:text-3xl text-charcoal dark:text-creme mt-5 transition-colors duration-300 group-hover:text-peche dark:group-hover:text-laiton">
+                <p className="font-serif font-light text-2xl md:text-3xl text-charcoal dark:text-creme mt-5 transition-colors duration-300 group-hover:text-cuivre dark:group-hover:text-laiton">
                   {person.name}
                 </p>
-                <p className="text-eyebrow text-[8px] md:text-[9px] text-charcoal/45 dark:text-grege/45 mt-2">
+                <p className="text-eyebrow text-[9px] md:text-[10px] text-charcoal/60 dark:text-grege/60 mt-2">
                   {person.role}
                 </p>
               </Link>

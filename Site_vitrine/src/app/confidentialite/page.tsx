@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { LegalSection } from "@/components/sections/LegalSection";
 import { Em } from "@/components/ui/Typography";
-import { site, legal } from "@/lib/site";
+import { site, legal, isFilled } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
@@ -36,11 +36,13 @@ const ConfidentialitePage = () => {
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 pb-24 md:pb-36 flex flex-col gap-14 md:gap-16">
         <LegalSection number="01" title="Responsable du traitement">
           <p>
-            Le responsable du traitement est {legal.company} ({legal.legalForm}),{" "}
+            Le responsable du traitement est {legal.company}
+            {isFilled(legal.legalForm) && <> ({legal.legalForm})</>},{" "}
             {site.address.street}, {site.address.zip} {site.address.city}.
           </p>
           <p>
-            Contact : {legal.email} — {site.phone}
+            Contact : {isFilled(legal.email) ? `${legal.email} — ` : ""}
+            {site.phone}
           </p>
         </LegalSection>
 
@@ -167,7 +169,7 @@ const ConfidentialitePage = () => {
             mise à jour est indiquée en haut de page. Nous vous invitons à la
             consulter régulièrement.
           </p>
-          <p className="text-charcoal/45 dark:text-grege/45 text-xs">
+          <p className="text-charcoal/60 dark:text-grege/60 text-xs">
             Dernière mise à jour : juillet 2026.
           </p>
         </LegalSection>

@@ -45,7 +45,7 @@ export const SalonChapter = () => {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </div>
-              <p className="font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/40 dark:text-grege/40 mt-4">
+              <p className="font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/60 dark:text-grege/60 mt-4">
                 Fig. 02 — {site.address.street}, {site.city}
               </p>
             </Reveal>
@@ -59,11 +59,11 @@ export const SalonChapter = () => {
                 >
                   <p className="font-serif font-light text-4xl md:text-5xl text-charcoal dark:text-creme leading-none">
                     {stat.value}
-                    <span className="text-peche dark:text-laiton text-2xl md:text-3xl">
+                    <span className="text-cuivre dark:text-laiton text-2xl md:text-3xl">
                       {stat.unit}
                     </span>
                   </p>
-                  <p className="text-eyebrow text-[8px] md:text-[9px] text-charcoal/45 dark:text-grege/45 mt-3">
+                  <p className="text-eyebrow text-[9px] md:text-[10px] text-charcoal/60 dark:text-grege/60 mt-3">
                     {stat.label}
                   </p>
                 </div>
@@ -107,7 +107,7 @@ export const SalonChapter = () => {
                     key={i}
                     className="group flex items-baseline gap-5 border-t last:border-b border-charcoal/10 dark:border-grege/10 py-4"
                   >
-                    <span className="font-serif italic text-sm text-peche dark:text-laiton shrink-0 w-6">
+                    <span className="font-serif italic text-sm text-cuivre dark:text-laiton shrink-0 w-6">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="font-sans font-light text-[13px] text-charcoal/75 dark:text-grege/75 leading-relaxed">

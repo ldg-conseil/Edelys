@@ -36,6 +36,9 @@ export const navigation = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+/* Vrai si la valeur légale est renseignée, faux si c'est encore un placeholder « [à compléter] » */
+export const isFilled = (value: string): boolean => !value.includes("[");
+
 /* ============================================================
    INFORMATIONS LÉGALES — à compléter par le client avant la mise en prod
    ============================================================ */

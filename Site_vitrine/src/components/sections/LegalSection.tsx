@@ -19,7 +19,7 @@ export const LegalSection: React.FC<LegalSectionProps> = ({
   <Reveal>
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 border-t border-charcoal/15 dark:border-grege/15 pt-8">
       <div className="lg:col-span-4 flex items-start gap-5">
-        <span className="font-serif italic text-base text-peche dark:text-laiton pt-2">
+        <span className="font-serif italic text-base text-cuivre dark:text-laiton pt-2">
           {number}
         </span>
         <h2 className="font-serif font-light text-2xl md:text-3xl leading-snug text-charcoal dark:text-creme">
