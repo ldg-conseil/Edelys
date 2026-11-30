@@ -121,7 +121,7 @@ const categories: Category[] = [
 const MenuRow = ({ item }: { item: ServiceItem }) => (
   <li className="group py-4 border-b border-charcoal/[0.07] dark:border-grege/10 last:border-b-0">
     <div className="flex items-baseline gap-4">
-      <span className="font-sans font-normal text-sm md:text-[15px] text-charcoal/85 dark:text-creme/85 transition-colors duration-300 group-hover:text-peche dark:group-hover:text-laiton">
+      <span className="font-sans font-normal text-sm md:text-[15px] text-charcoal/85 dark:text-creme/85 transition-colors duration-300 group-hover:text-cuivre dark:group-hover:text-laiton">
         {item.name}
       </span>
       <span className="flex-1 border-b border-dotted border-charcoal/20 dark:border-grege/25 translate-y-[-3px]" />
@@ -130,7 +130,7 @@ const MenuRow = ({ item }: { item: ServiceItem }) => (
       </span>
     </div>
     {item.note && (
-      <p className="font-sans font-light text-xs text-charcoal/40 dark:text-grege/40 mt-1.5 max-w-md">
+      <p className="font-sans font-light text-xs text-charcoal/60 dark:text-grege/60 mt-1.5 max-w-md">
         {item.note}
       </p>
     )}
@@ -171,7 +171,7 @@ const PrestationsPage = () => {
               <div className="lg:col-span-4">
                 <Reveal>
                   <div className="lg:sticky lg:top-32">
-                    <span className="font-serif italic text-base text-peche dark:text-laiton">
+                    <span className="font-serif italic text-base text-cuivre dark:text-laiton">
                       {category.number}
                     </span>
                     <h2 className="text-display-md text-charcoal dark:text-creme mt-3">
@@ -200,7 +200,7 @@ const PrestationsPage = () => {
 
         {/* ── Note & CTA ── */}
         <Reveal className="mt-24 md:mt-32 border-t border-charcoal/10 dark:border-grege/10 pt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-          <p className="font-sans font-light text-xs text-charcoal/45 dark:text-grege/45 max-w-sm leading-relaxed">
+          <p className="font-sans font-light text-xs text-charcoal/60 dark:text-grege/60 max-w-sm leading-relaxed">
             Les ciseaux chauffants et la cryothérapie capillaire se réservent
             uniquement par téléphone au {site.phone}.
           </p>

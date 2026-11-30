@@ -93,7 +93,7 @@ export const GalleryChapter = () => {
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 </div>
-                <figcaption className="font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/40 dark:text-grege/40 mt-4">
+                <figcaption className="font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/60 dark:text-grege/60 mt-4">
                   {work.caption}
                 </figcaption>
               </figure>

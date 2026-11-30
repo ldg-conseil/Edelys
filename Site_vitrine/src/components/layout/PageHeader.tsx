@@ -26,7 +26,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   lead,
   watermark,
 }) => (
-  <header className="relative pt-36 md:pt-48 pb-14 md:pb-20 overflow-hidden">
+  <header className="relative pt-36 md:pt-44 pb-14 md:pb-20 overflow-hidden">
     {watermark && (
       <div
         aria-hidden

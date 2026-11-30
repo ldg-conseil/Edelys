@@ -15,14 +15,16 @@ export function ThemeToggle() {
   }, []);
 
   if (!mounted) {
-    // Rendu serveur : bouton inerte pour éviter l'hydration mismatch
+    // Rendu serveur : placeholder inerte, hors parcours de tabulation
+    // pour éviter un bouton mort focusable avant hydration.
     return (
-      <button
-        className="p-2 rounded-full bg-transparent text-charcoal dark:text-creme hover:bg-charcoal/5 dark:hover:bg-white/10 transition-colors"
-        aria-label="Basculer le thème"
+      <span
+        aria-hidden="true"
+        tabIndex={-1}
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full"
       >
         <span className="h-5 w-5 block" />
-      </button>
+      </span>
     );
   }
 
@@ -30,14 +32,17 @@ export function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="p-2 rounded-full bg-transparent text-charcoal dark:text-creme hover:bg-charcoal/5 dark:hover:bg-white/10 transition-colors"
-      aria-label="Basculer le thème"
+      aria-pressed={isDark}
+      aria-label={isDark ? "Activer le thème clair" : "Activer le thème sombre"}
+      title={isDark ? "Activer le thème clair" : "Activer le thème sombre"}
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-transparent text-charcoal dark:text-creme hover:bg-charcoal/10 dark:hover:bg-white/10 transition-colors"
     >
       {isDark ? (
-        <Sun className="h-5 w-5" />
+        <Sun className="h-5 w-5" aria-hidden="true" />
       ) : (
-        <Moon className="h-5 w-5" />
+        <Moon className="h-5 w-5" aria-hidden="true" />
       )}
     </button>
   );

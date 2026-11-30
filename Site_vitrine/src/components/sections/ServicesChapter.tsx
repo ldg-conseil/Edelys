@@ -88,10 +88,10 @@ export const ServicesChapter = () => {
                   href="/prestations"
                   className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-[3rem_1fr_1fr_auto] items-baseline gap-x-4 md:gap-x-8 border-t last:border-b border-charcoal/10 dark:border-grege/10 py-7 md:py-9 transition-colors duration-500 hover:bg-white/60 dark:hover:bg-cinema-card/60 px-2 md:px-4 -mx-2 md:-mx-4"
                 >
-                  <span className="font-sans text-[10px] tracking-[0.2em] text-charcoal/35 dark:text-grege/35">
+                  <span className="font-sans text-[10px] tracking-[0.2em] text-charcoal/60 dark:text-grege/60">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="font-serif font-light text-2xl md:text-4xl text-charcoal dark:text-creme leading-tight transition-all duration-500 group-hover:italic group-hover:text-peche dark:group-hover:text-laiton">
+                  <h3 className="font-serif font-light text-2xl md:text-4xl text-charcoal dark:text-creme leading-tight transition-all duration-500 group-hover:italic group-hover:text-cuivre dark:group-hover:text-laiton">
                     {service.name}
                   </h3>
                   <p className="hidden md:block font-sans font-light text-[13px] text-charcoal/50 dark:text-grege/50">
@@ -101,7 +101,7 @@ export const ServicesChapter = () => {
                     <span className="font-serif italic text-lg md:text-xl text-charcoal/70 dark:text-grege/70 whitespace-nowrap">
                       {service.price}
                     </span>
-                    <ArrowUpRight className="hidden md:block w-4 h-4 self-center text-peche dark:text-laiton opacity-0 -translate-x-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-0" />
+                    <ArrowUpRight className="hidden md:block w-4 h-4 self-center text-cuivre dark:text-laiton opacity-0 -translate-x-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-0" />
                   </span>
                 </Link>
               </li>
@@ -112,7 +112,7 @@ export const ServicesChapter = () => {
         {/* ── Note tarifaire + CTA ── */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 mt-12 md:mt-16">
           <Reveal delay={0.1}>
-            <p className="font-sans font-light text-xs text-charcoal/45 dark:text-grege/45 max-w-sm leading-relaxed">
+            <p className="font-sans font-light text-xs text-charcoal/60 dark:text-grege/60 max-w-sm leading-relaxed">
               Tarifs indicatifs, variables selon la longueur et la densité du
               cheveu. Un devis précis vous est proposé au salon avant chaque
               prestation technique.

@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Star } from "lucide-react";
 import { MaskReveal } from "@/components/ui/Reveal";
 import { Em } from "@/components/ui/Typography";
@@ -12,15 +12,32 @@ import { site } from "@/lib/site";
 const EASE = [0.215, 0.61, 0.355, 1] as const;
 
 export const HeroEditorial = () => {
+  const prefersReduced = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 768px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  /* Délais d'entrée : réduits sur mobile, annulés si prefers-reduced-motion */
+  const delay = (base: number) =>
+    prefersReduced ? 0 : isMobile ? Math.round(base * 0.35 * 10) / 10 : base;
+
   return (
     <section className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-28 pb-24 md:pt-32">
       {/* ── Rideau d'entrée · Voile de Crème ── */}
-      <motion.div
-        initial={{ y: 0 }}
-        animate={{ y: "-100%" }}
-        transition={{ duration: 1.1, ease: [0.7, 0, 0.3, 1], delay: 0.15 }}
-        className="absolute inset-0 z-30 bg-grege dark:bg-cinema-card pointer-events-none"
-      />
+      {!prefersReduced && (
+        <motion.div
+          initial={{ y: 0 }}
+          animate={{ y: "-100%" }}
+          transition={{ duration: isMobile ? 0.7 : 1.1, ease: [0.7, 0, 0.3, 1], delay: 0.15 }}
+          className="absolute inset-0 z-30 bg-grege dark:bg-cinema-card pointer-events-none"
+        />
+      )}
 
       {/* ── Monogramme EC en filigrane ── */}
       <div
@@ -37,7 +54,7 @@ export const HeroEditorial = () => {
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1, ease: EASE }}
+              transition={{ duration: 0.8, delay: delay(1), ease: EASE }}
               className="text-eyebrow text-[9px] md:text-[10px] text-charcoal/55 dark:text-grege/55 flex items-center gap-4 mb-8 md:mb-10"
             >
               <span className="w-10 h-px bg-peche dark:bg-laiton" />
@@ -47,7 +64,7 @@ export const HeroEditorial = () => {
             <MaskReveal
               as="h1"
               className="text-display-xl text-charcoal dark:text-creme"
-              delay={1.1}
+              delay={delay(1.1)}
               lines={[
                 <span key="l1">L&apos;architecture</span>,
                 <span key="l2">
@@ -59,7 +76,7 @@ export const HeroEditorial = () => {
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 1.5, ease: EASE }}
+              transition={{ duration: 0.9, delay: delay(1.5), ease: EASE }}
               className="font-sans font-light text-sm md:text-[15px] leading-[1.9] text-charcoal/65 dark:text-grege/65 max-w-md mt-8 md:mt-10"
             >
               Une équipe d&apos;expertes à votre écoute pour révéler la beauté
@@ -70,7 +87,7 @@ export const HeroEditorial = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 1.7, ease: EASE }}
+              transition={{ duration: 0.9, delay: delay(1.7), ease: EASE }}
               className="flex flex-wrap items-center gap-8 mt-10 md:mt-12"
             >
               <a
@@ -95,7 +112,7 @@ export const HeroEditorial = () => {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, delay: 1.3, ease: EASE }}
+            transition={{ duration: 1.1, delay: delay(1.3), ease: EASE }}
             className="lg:col-span-4 lg:col-start-9"
           >
             <div className="relative">
@@ -111,19 +128,19 @@ export const HeroEditorial = () => {
                   fill
                   priority
                   className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  sizes="(max-width: 1024px) 780px, 33vw"
                 />
               </div>
               {/* Badge Kérastase */}
-              <div className="absolute top-5 -left-3 md:-left-5 bg-charcoal dark:bg-creme text-creme dark:text-charcoal text-[8px] font-sans font-semibold uppercase tracking-[0.25em] px-4 py-2.5 rotate-180 text-vertical">
+              <div className="absolute top-5 -left-3 md:-left-5 bg-charcoal dark:bg-creme text-creme dark:text-charcoal text-[9px] font-sans font-semibold uppercase tracking-[0.25em] px-4 py-2.5 rotate-180 text-vertical">
                 Carecoach Kérastase
               </div>
             </div>
             <div className="flex items-baseline justify-between mt-4">
-              <p className="font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/40 dark:text-grege/40">
+              <p className="font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/60 dark:text-grege/60">
                 Fig. 01 — Blond crème glacé
               </p>
-              <p className="font-serif italic text-sm text-peche dark:text-laiton">
+              <p className="font-serif italic text-sm text-cuivre dark:text-laiton">
                 Notre signature
               </p>
             </div>
@@ -135,11 +152,11 @@ export const HeroEditorial = () => {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 2.1 }}
+        transition={{ duration: 1, delay: delay(2.1) }}
         className="absolute bottom-0 left-0 right-0 z-10"
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-5 border-t border-charcoal/10 dark:border-grege/10 flex items-center justify-between gap-6">
-          <p className="hidden md:block font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/40 dark:text-grege/40">
+          <p className="hidden md:block font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/60 dark:text-grege/60">
             {site.address.street}, {site.address.zip} {site.address.city}
           </p>
           <p className="flex items-center gap-2 font-sans text-[10px] tracking-[0.15em] uppercase text-charcoal/55 dark:text-grege/55">
@@ -147,7 +164,7 @@ export const HeroEditorial = () => {
             {site.rating.score}/5 — {site.rating.count} avis
           </p>
           <div className="flex items-center gap-3">
-            <span className="font-sans text-[10px] tracking-[0.25em] uppercase text-charcoal/40 dark:text-grege/40">
+            <span className="font-sans text-[10px] tracking-[0.25em] uppercase text-charcoal/60 dark:text-grege/60">
               Défiler
             </span>
             <motion.span

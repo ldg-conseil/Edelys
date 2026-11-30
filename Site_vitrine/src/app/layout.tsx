@@ -60,10 +60,17 @@ export default function RootLayout({
       className={`${cormorant.variable} ${montserrat.variable} antialiased`}
     >
       <body className="bg-grain font-sans min-h-screen flex flex-col transition-colors duration-500 overflow-x-hidden">
+        {/* ── Lien d'évitement clavier (WCAG 2.4.1) ── */}
+        <a
+          href="#contenu"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[110] focus:bg-peche focus:text-charcoal focus:rounded-full focus:px-5 focus:py-3 text-eyebrow"
+        >
+          Aller au contenu
+        </a>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <CursorHalo />
           <Header />
-          <div className="flex-grow flex flex-col">{children}</div>
+          <div id="contenu" className="flex-grow flex flex-col">{children}</div>
           <Footer />
         </ThemeProvider>
       </body>
