@@ -66,6 +66,7 @@
 * **02/07/2026 :** Merge de `feature/refonte-studio` dans `main` (PR #3). Suppression définitive des fichiers `recovery-codes.txt` exposés publiquement (`Direction_Artistique/Ressources/` et `Site_vitrine/public/images/`) — **ces codes doivent être considérés comme compromis et régénérés côté fournisseur**, ils restent visibles dans l'historique git. Retouche manuelle des 4 portraits d'équipe (`public/images/team/*.jpg`). Release **V0.3**.
 * **02/07/2026 (finalisation pré-prod) :** Branche `feature/finalisation-prod`. **Pages légales** : `/mentions-legales` + `/confidentialite` (style éditorial, composant `LegalSection`) — infos légales en placeholders `[à compléter]` (forme juridique, SIRET, TVA, e-mail) et URL prod `site.url` à confirmer par le client. **SEO** : `metadataBase`, title template `%s | Edelys Coiffure`, OpenGraph/Twitter, canonical par page, `sitemap.ts`, `robots.ts`, `opengraph-image.png` 1200×630 + `icon.svg` + `favicon.ico` générés via `scripts/gen-brand-assets.js` (polices charte OFL dans `scripts/fonts/` + `fonts.conf`), page 404 éditoriale. Lint 0 erreur, build OK (14 routes statiques). Workflow validé : dev local → push branche → preview Vercel → validation → merge `main` = prod.
 * **02/07/2026 (kit d'audit GLM) :** Préparation d'un kit d'audit front/DA pour le modèle GLM dans `Prompts/audit-front-ux/` : `prompt.md` (rôle DA/UX + grille d'analyse + format de sortie P0/P1/P2), `contexte-projet.md` (fiche charte/stack), `README.md` (mode d'emploi), `shoot.js` (script Playwright) et **44 captures réelles** du site (`captures/`, desktop 1440px + mobile 390px, thèmes light/dark, 8 pages, ~3,3 Mo en JPG).
+* **30/11/2026 :** Audit de sécurité complet + correctifs (PR #5 mergée) : montée Next.js 16.2.9 → 16.4.6 (`npm audit` à 0 vuln), en-têtes HTTP de sécurité (CSP, etc.), CI durcie (actions épinglées par SHA, `npm ci`, gate `npm audit`), `.gitignore` racine, Dependabot. Fusion de `feature/finalisation-prod` dans `main`, branches mergées supprimées. **Purge de `recovery-codes.txt` de tout l'historique git** après révocation des codes côté fournisseur : réécriture `git filter-repo` + push `--force-with-lease` sur toutes les refs (main = `fae70ad`, arbre identique). Reste à faire manuellement : ticket support GitHub pour purger vues raw/caches + refs `refs/pull/*` des anciens commits, activer Secret Scanning / Push Protection dans les Settings.
 
 ---
 
@@ -81,7 +82,7 @@
 - [x] Refonte graphique complète « Atelier Éditorial » (charte + portail de marque)
 - [x] Ajouter les images réelles du salon (photos d'ambiance)
 - [ ] Renseigner les vraies infos légales dans `Site_vitrine/src/lib/site.ts` (`legal.*`) et confirmer `site.url` (domaine prod) avant le merge
-- [ ] Régénérer/révoquer les codes de récupération exposés dans l'historique git (`recovery-codes.txt`)
+- [x] Révoquer les codes de récupération exposés (`recovery-codes.txt`) + purge de l'historique git (fait le 30/11/2026 : révocation côté fournisseur, `git filter-repo`, push `--force-with-lease`)
 - [x] Créer les pages Mentions légales et Politique de confidentialité *(en preview sur `feature/finalisation-prod`)*
 - [x] SEO de base : metadata/OG, sitemap, robots, favicon, page 404 *(en preview sur `feature/finalisation-prod`)*
 - [ ] Audit et Stratégie Réseaux Sociaux (Étape 4)
